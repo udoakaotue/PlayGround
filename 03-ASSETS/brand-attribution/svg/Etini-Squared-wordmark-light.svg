@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220">
+  <g transform="translate(20, 10)">
+    <g><path d="M 77 0 L 242 0 L 224.6 45 L 104.6 45 L 92.2 77 L 172.2 77 L 155.2 121 L 75.2 121 L 62 155 L 185 155 L 168 199 L 0 199 Z" fill="#08090B"/><path d="M 277 0 L 331 0 C 337 0 339 4 338 11 L 333 27 C 329 41 317 49 299 56 L 275 64 C 268 67 267 68 266 69 L 316 69 L 309 87 L 236 87 L 243 68 C 246 56 254 49 271 42 L 297 32 C 307 28 311 26 312 22 C 312 20 310 20 306 20 L 287 20 C 284 20 283 21 282 24 L 280 29 L 258 29 L 261 17 C 265 4 270 0 277 0 Z" fill="#08090B"/></g>
+  </g>
+  <line x1="395" y1="36" x2="395" y2="184" stroke="#08090B" stroke-width="3"/>
+  <text x="432" y="132" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="112" letter-spacing="-0.04em" fill="#08090B">(Etini)<tspan font-size="62" dy="-42" fill="#08090B">2</tspan></text>
+  <text x="436" y="176" font-family="'IBM Plex Mono', monospace" font-weight="500" font-size="16" letter-spacing="0.22em" fill="#525760">DIGITAL EXPERIENCES · VISUAL STORIES · CREATIVE TECH</text>
+</svg>

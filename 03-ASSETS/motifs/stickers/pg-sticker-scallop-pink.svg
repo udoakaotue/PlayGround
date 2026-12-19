@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Pink scalloped graphic sticker">
+  <g id="pg-sticker-scallop-pink-body">
+    <path d="M80,18 Q94.8,5.5 103.7,22.7 Q122.2,16.8 123.8,36.2 Q143.2,37.8 137.3,56.3 Q154.5,65.2 142,80 Q154.5,94.8 137.3,103.7 Q143.2,122.2 123.8,123.8 Q122.2,143.2 103.7,137.3 Q94.8,154.5 80,142 Q65.2,154.5 56.3,137.3 Q37.8,143.2 36.2,123.8 Q16.8,122.2 22.7,103.7 Q5.5,94.8 18,80 Q5.5,65.2 22.7,56.3 Q16.8,37.8 36.2,36.2 Q37.8,16.8 56.3,22.7 Q65.2,5.5 80,18 Z" fill="#FF4FA3" stroke="#171717" stroke-width="3"/>
+    <circle cx="80" cy="80" r="46" fill="none" stroke="#171717" stroke-width="1.5"/>
+  </g>
+</svg>

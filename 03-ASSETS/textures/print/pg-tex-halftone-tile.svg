@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+  <defs>
+    <pattern id="pg-pat-halftone-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#171717" opacity="0.16"/>
+      <circle cx="9" cy="9" r="1.4" fill="#171717" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="120" height="120" fill="url(#pg-pat-halftone-grid)"/>
+</svg>

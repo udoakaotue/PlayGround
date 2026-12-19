@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Circular studio stamp frame">
+  <g id="pg-stamp-ring" fill="none" stroke="#171717">
+    <circle cx="80" cy="80" r="74" stroke-width="3"/>
+    <circle cx="80" cy="80" r="64" stroke-width="1.25" stroke-dasharray="5 4"/>
+    <circle cx="80" cy="80" r="36" stroke-width="2"/>
+    <polygon points="75,62 84,62 76,98 67,98" fill="#171717" stroke="none"/>
+    <polygon points="88,62 97,62 89,98 80,98" fill="#FF4D00" stroke="none"/>
+  </g>
+</svg>

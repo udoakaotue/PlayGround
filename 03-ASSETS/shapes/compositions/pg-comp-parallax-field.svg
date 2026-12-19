@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" role="img" aria-label="Three-layer 2D parallax depth field">
+  <g id="pg-parallax-layer-back" data-depth="0.3">
+    <rect x="24" y="24" width="432" height="212" fill="#F5F0E8" stroke="#171717" stroke-width="2"/>
+    <circle cx="110" cy="86" r="54" fill="#7038FF" opacity="0.22"/>
+    <rect x="316" y="132" width="116" height="82" fill="#FF4D00" opacity="0.24"/>
+  </g>
+  <g id="pg-parallax-layer-mid" data-depth="0.6">
+    <polygon points="170,48 258,204 82,204" fill="#FF4D00" stroke="#171717" stroke-width="3.5"/>
+    <rect x="274" y="64" width="112" height="112" fill="#DFFF00" stroke="#171717" stroke-width="3.5"/>
+  </g>
+  <g id="pg-parallax-layer-front" data-depth="1.0">
+    <circle cx="242" cy="134" r="40" fill="#171717"/>
+    <circle cx="242" cy="134" r="14" fill="#F5F0E8"/>
+    <path d="M56,56 L56,40 L72,40 M424,204 L424,220 L408,220" fill="none" stroke="#171717" stroke-width="3"/>
+  </g>
+</svg>

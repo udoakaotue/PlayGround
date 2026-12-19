@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="PLAY//GROUND">
+  <rect id="pg-fav-bg-o" width="32" height="32" fill="#171717"/>
+  <g id="pg-fav-slashes-o" fill="#FF4D00">
+    <polygon points="11.5,5 16.5,5 11,27 6,27"/>
+    <polygon points="21,5 26,5 20.5,27 15.5,27"/>
+  </g>
+</svg>
