@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" role="img" aria-label="Infinite geometric orbital loop composition">
+  <g id="pg-loop-track-outer">
+    <circle cx="140" cy="140" r="108" fill="none" stroke="#171717" stroke-width="2" stroke-dasharray="8 6"/>
+  </g>
+  <g id="pg-loop-orbit-outer">
+    <circle cx="140" cy="32" r="18" fill="#DFFF00" stroke="#171717" stroke-width="3"/>
+    <rect x="128" y="236" width="24" height="24" fill="#FF4D00" stroke="#171717" stroke-width="3"/>
+  </g>
+  <g id="pg-loop-track-inner">
+    <circle cx="140" cy="140" r="64" fill="none" stroke="#171717" stroke-width="2"/>
+  </g>
+  <g id="pg-loop-core">
+    <rect x="108" y="108" width="64" height="64" fill="#171717"/>
+    <polygon points="134,122 146,122 135,158 123,158" fill="#DFFF00"/>
+    <polygon points="151,122 163,122 152,158 140,158" fill="#DFFF00"/>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+export { ShapeLaboratory } from './ShapeLaboratory';

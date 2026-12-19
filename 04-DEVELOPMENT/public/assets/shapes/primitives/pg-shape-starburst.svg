@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="12-point graphic starburst shape">
+  <g id="pg-prim-starburst">
+    <polygon id="pg-prim-starburst-body" points="120,20 136,60.1 170,33.4 163.8,76.2 206.6,70 179.9,104 220,120 179.9,136 206.6,170 163.8,163.8 170,206.6 136,179.9 120,220 104,179.9 70,206.6 76.2,163.8 33.4,170 60.1,136 20,120 60.1,104 33.4,70 76.2,76.2 70,33.4 104,60.1" fill="#DFFF00" stroke="#171717" stroke-width="4" stroke-linejoin="miter"/>
+  </g>
+</svg>

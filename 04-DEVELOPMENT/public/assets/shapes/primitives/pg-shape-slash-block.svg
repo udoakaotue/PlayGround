@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="PLAY//GROUND double-slash custom object">
+  <g id="pg-prim-slash-block">
+    <polygon id="pg-prim-slash-left" points="86,28 128,28 84,212 42,212" fill="#FF4D00" stroke="#171717" stroke-width="4"/>
+    <polygon id="pg-prim-slash-right" points="156,28 198,28 154,212 112,212" fill="#DFFF00" stroke="#171717" stroke-width="4"/>
+  </g>
+</svg>

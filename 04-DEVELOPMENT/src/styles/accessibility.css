@@ -1,0 +1,70 @@
+/* ==========================================================================
+   PLAY//GROUND — Accessibility Baseline (WCAG 2.2 AA)
+   Standardised double-ring focus indicator, skip link, sr-only & reduced motion.
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip to main content link */
+.pg-skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--pg-space-4);
+  z-index: var(--pg-z-skip-link);
+  padding: var(--pg-space-3) var(--pg-space-5);
+  background-color: var(--color-lime);
+  color: var(--color-ink);
+  border: var(--pg-border-thick) solid var(--color-ink);
+  font-family: var(--pg-font-mono);
+  font-size: var(--pg-type-mono);
+  font-weight: var(--pg-weight-bold);
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: var(--pg-shadow-hard-ink);
+}
+
+.pg-skip-link:focus-visible {
+  top: var(--pg-space-4);
+}
+
+/* Standardised Component #15: High-contrast double-ring Focus Indicator */
+:focus-visible {
+  outline: 3px solid var(--pg-focus-ring-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-paper);
+}
+
+.pg-surface-ink :focus-visible,
+.pg-surface-purple :focus-visible {
+  outline: 3px solid var(--pg-focus-ring-dark);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-ink);
+}
+
+/* Minimum touch target helper (>= 44x44px) */
+.pg-hit-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Universal reduced-motion CSS safety net */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,735 @@
+/* ==========================================================================
+   PLAY//GROUND — Section 03: Type in Motion (Full-Viewport 100vw x 100dvh)
+   Hard Rules:
+   - Syne display typography only (no Space Mono).
+   - Pure flat palette colours only: zero gradients, zero drop shadows, zero strokes.
+   - Zero HUD labels, zero decorative brackets or captions.
+   ========================================================================== */
+
+.pg-type-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.pg-type-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background-image: url('/assets/textures/print/pg-tex-print-grain-tile.webp');
+  background-repeat: repeat;
+  background-size: 192px 192px;
+  opacity: 0.04;
+}
+
+/* Full-bleed flat beat surfaces */
+.pg-t-surface {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-t-surface--paper {
+  background-color: var(--color-paper);
+  z-index: 2;
+}
+
+.pg-t-surface--purple {
+  background-color: var(--color-purple);
+  z-index: 4;
+}
+
+.pg-t-surface--ink {
+  background-color: var(--color-ink);
+  z-index: 6;
+}
+
+/* Beat containers (centered, generous breathing room) */
+.pg-t-beat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(20px, 5vw, 72px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-t-beat--move { z-index: 3; }
+.pg-t-beat--break { z-index: 3; }
+.pg-t-beat--play { z-index: 5; }
+.pg-t-beat--echo { z-index: 7; }
+.pg-t-beat--window { z-index: 9; padding-inline: 0; }
+
+/* Only live beats accept pointer input; non-live/transitioning letters stay pointer-events: none */
+.pg-t-beat.is-live-beat {
+  pointer-events: auto;
+}
+
+/* Keyboard-only focusable control (one per beat, invisible unless focused via Tab) */
+.pg-t-kbd-trigger {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
+.pg-t-kbd-trigger:focus-visible {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  top: 24px;
+  left: 24px;
+  clip: auto;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+  z-index: 40;
+}
+
+/* Shared Display Character Architecture */
+.pg-t-phrase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(18px, 3.4vw, 56px);
+  row-gap: clamp(10px, 2vh, 26px);
+  text-align: center;
+  transform-origin: center center;
+}
+
+.pg-t-word-group {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* Outer scroll-owned transform wrapper */
+.pg-t-char-wrap {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Inner interaction-owned transform wrapper (never written by scroll timeline) */
+.pg-t-interact {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.pg-t-hover-layer {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  will-change: transform;
+}
+
+.pg-t-glyph {
+  position: relative;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   BEAT 1 — MOVE IT. (Draggable + InertiaPlugin + Viewport Edge Bounce)
+   -------------------------------------------------------------------------- */
+.pg-t-phrase--move {
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(3.3rem, 11.2vw, 11.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-paper);
+}
+
+/* Cursor & touch-action enabled ONLY on letters while Beat 1 is live; empty stage stays scrollable! */
+.pg-t-beat--move.is-live-beat {
+  pointer-events: none;
+}
+
+.pg-t-beat--move.is-live-beat [data-t-drag='move'] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pg-t-beat--move.is-live-beat [data-t-drag='move'].is-dragging {
+  cursor: grabbing;
+  z-index: 20;
+}
+
+.pg-t-cast-o {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  margin-inline: 0.04em;
+  transform: translateY(0.04em);
+}
+
+.pg-t-cast-period {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  margin-left: 0.06em;
+}
+
+@media (max-width: 767px) {
+  .pg-t-beat {
+    padding-inline: 18px 46px;
+  }
+
+  .pg-t-beat--window {
+    padding-inline: 0;
+  }
+
+  .pg-t-phrase--move {
+    flex-direction: column;
+    font-size: clamp(2.8rem, 13.2vw, 3.9rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BEAT 2 — BREAK IT. (Independent shatterable letters + 5 horizontal scroll bands)
+   -------------------------------------------------------------------------- */
+.pg-t-break-stage {
+  position: relative;
+  width: min(92vw, 1380px);
+  height: clamp(130px, 24vw, 290px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .pg-t-break-stage {
+    height: 190px;
+  }
+}
+
+.pg-t-break-bands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pg-t-break-bands.is-slicing {
+  opacity: 1;
+}
+
+.pg-t-break-band {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.pg-t-break-interactive {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.pg-t-break-interactive.is-hidden-for-slice {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-t-break-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: clamp(16px, 3vw, 48px);
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(3rem, 10.6vw, 11.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .pg-t-break-text {
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(2.4rem, 11.2vw, 3.25rem);
+  }
+}
+
+.pg-t-break-word,
+.pg-t-break-it {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.pg-t-break-char {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.pg-t-beat--break.is-live-beat {
+  pointer-events: none;
+}
+
+.pg-t-beat--break.is-live-beat .pg-t-break-interactive {
+  pointer-events: none;
+}
+
+.pg-t-beat--break.is-live-beat .pg-t-break-char {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pg-t-break-glyph {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.pg-t-break-dot {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+  margin-left: 0.06em;
+}
+
+/* Hairline crack clipped inside the glyph box; ONLY visible while Beat 2 is live & unshattered */
+.pg-t-crack-svg {
+  position: absolute;
+  inset: 6% 8%;
+  width: 84%;
+  height: 88%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.09s ease;
+  z-index: 4;
+}
+
+.pg-t-beat--break.is-live-beat .pg-t-break-char.is-cracked:not(.is-shattered) .pg-t-crack-svg {
+  opacity: 1;
+}
+
+/* On-demand flying polygon shards (created on click, removed on complete) */
+.pg-t-shard {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 8;
+}
+
+.pg-t-shard--dot {
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+}
+
+/* --------------------------------------------------------------------------
+   BEAT 3 — PLAY WITH IT. (Toy Letters + Flickable Cast Circles)
+   -------------------------------------------------------------------------- */
+.pg-t-phrase--play {
+  flex-direction: column;
+  gap: clamp(28px, 4.4vh, 52px);
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(2.8rem, 9.6vw, 9.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.pg-t-play-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: clamp(16px, 2.8vw, 44px);
+}
+
+.pg-t-play-row--lime {
+  color: var(--color-lime);
+}
+
+.pg-t-play-row--paper {
+  color: var(--color-paper);
+}
+
+.pg-t-play-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.pg-t-i-dot-anchor {
+  position: absolute;
+  top: -0.14em;
+  left: 50%;
+  margin-left: -0.11em;
+  width: 0.22em;
+  height: 0.22em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 12;
+}
+
+.pg-t-i-dot-anchor::after,
+.pg-t-interact--flick-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+
+.pg-t-i-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.pg-t-beat--play.is-live-beat {
+  pointer-events: none;
+}
+
+.pg-t-beat--play.is-live-beat [data-t-toy='play'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.pg-t-beat--play.is-live-beat [data-t-flick='dot'] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pg-t-beat--play.is-live-beat [data-t-flick='dot'].is-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 767px) {
+  .pg-t-phrase--play {
+    font-size: clamp(2.65rem, 13.2vw, 3.95rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BEAT 4 — MOTION (Drag/Swipe + Directional Flat Colour Echoes)
+   -------------------------------------------------------------------------- */
+.pg-t-echo-stack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(3rem, 12.2vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .pg-t-echo-stack {
+    font-size: clamp(1.95rem, 10.2vw, 2.85rem);
+  }
+}
+
+.pg-t-echo-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.pg-t-echo-drag {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.pg-t-beat--echo.is-live-beat {
+  pointer-events: none;
+}
+
+/* pan-y preserves effortless vertical page scroll on touch while letting horizontal swipe pull MOTION */
+.pg-t-beat--echo.is-live-beat [data-t-echo-drag='true'] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.pg-t-beat--echo.is-live-beat [data-t-echo-drag='true'].is-dragging {
+  cursor: grabbing;
+}
+
+.pg-t-echo-primary {
+  position: relative;
+  display: inline-flex;
+  color: var(--color-paper);
+}
+
+/* --------------------------------------------------------------------------
+   BEAT 5 — WINDOW (SVG Knockout Mask + Pointer Parallax + Tap Shape Spawner)
+   -------------------------------------------------------------------------- */
+.pg-t-beat--window.is-live-beat {
+  cursor: pointer;
+}
+
+.pg-t-window-world {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-paper);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pg-t-window-spawn-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.pg-t-spawn-shape {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.pg-t-wshape {
+  position: absolute;
+  will-change: transform;
+  z-index: 2;
+}
+
+.pg-t-wshape-body {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.pg-t-wshape--purple {
+  left: -8%;
+  top: 12%;
+  width: clamp(240px, 34vw, 520px);
+  height: clamp(240px, 34vw, 520px);
+}
+
+.pg-t-wshape-body--purple {
+  border-radius: 50%;
+  background-color: var(--color-purple);
+}
+
+.pg-t-wshape--orange {
+  left: 28%;
+  top: 22%;
+  width: clamp(220px, 30vw, 460px);
+  height: clamp(220px, 30vw, 460px);
+}
+
+.pg-t-wshape-body--orange {
+  border-radius: 50%;
+  background-color: var(--color-orange);
+}
+
+.pg-t-wshape--lime {
+  right: 14%;
+  top: 16%;
+  width: clamp(200px, 28vw, 420px);
+  height: clamp(200px, 28vw, 420px);
+}
+
+.pg-t-wshape-body--lime {
+  background-color: var(--color-lime);
+}
+
+.pg-t-wshape--pink {
+  left: 44%;
+  bottom: 8%;
+  width: clamp(200px, 28vw, 420px);
+  height: clamp(200px, 28vw, 420px);
+}
+
+.pg-t-wshape-body--pink {
+  border-radius: 50%;
+  background-color: var(--color-pink);
+}
+
+.pg-t-window-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pg-t-window-text {
+  font-family: var(--pg-font-display);
+  font-weight: 800;
+  font-size: 205px;
+  letter-spacing: -8px;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .pg-t-window-text {
+    font-size: 145px;
+    letter-spacing: -5px;
+  }
+}
+
+/* Mobile 390x844 cleanup: clear right-edge dot rail comfortably so "E" never touches a dot,
+   and centre background shapes closer to the TYPE letter band */
+@media (max-width: 767px) {
+  .pg-t-window-text {
+    font-size: 62px;
+    letter-spacing: -2px;
+    transform: translateX(-14px);
+  }
+
+  .pg-t-wshape--purple {
+    top: 30%;
+  }
+
+  .pg-t-wshape--orange {
+    top: 34%;
+  }
+
+  .pg-t-wshape--lime {
+    top: 32%;
+  }
+
+  .pg-t-wshape--pink {
+    bottom: 24%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Minimal 5-Dot Progress Rail (Right Edge — Only Persistent Stage UI)
+   -------------------------------------------------------------------------- */
+.pg-type-rail {
+  position: absolute;
+  right: clamp(14px, 2vw, 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 767px) {
+  .pg-type-rail {
+    right: 10px;
+    gap: 11px;
+  }
+}
+
+.pg-type-rail--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pg-type-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(245, 240, 232, 0.42);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pg-type-dot::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+}
+
+.pg-type-dot:hover {
+  transform: scale(1.35);
+  background-color: var(--color-lime);
+}
+
+.pg-type-dot.is-active {
+  transform: scale(1.45);
+  background-color: var(--color-orange);
+}
+
+.pg-type-rail--on-light .pg-type-dot {
+  background-color: rgba(23, 23, 23, 0.34);
+}
+
+.pg-type-rail--on-light .pg-type-dot.is-active {
+  background-color: var(--color-orange);
+}

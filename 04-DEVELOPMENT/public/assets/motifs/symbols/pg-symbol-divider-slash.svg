@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 24" aria-hidden="true">
+  <g id="pg-sym-divider">
+    <line x1="0" y1="12" x2="292" y2="12" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="308,3 314,3 308,21 302,21" fill="currentColor"/>
+    <polygon points="322,3 328,3 322,21 316,21" fill="currentColor"/>
+    <line x1="340" y1="12" x2="640" y2="12" stroke="currentColor" stroke-width="1.5"/>
+  </g>
+</svg>

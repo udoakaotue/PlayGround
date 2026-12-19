@@ -1,0 +1,50 @@
+/* ==========================================================================
+   PLAY//GROUND — 12 / 8 / 4 Responsive Grid & Surface Primitives
+   ========================================================================== */
+
+.pg-container {
+  width: 100%;
+  max-width: var(--pg-max-width);
+  margin-inline: auto;
+  padding-inline: var(--pg-grid-gutter);
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pg-grid-columns), minmax(0, 1fr));
+  gap: var(--pg-grid-gap);
+}
+
+/* Section surface polarity helpers (WCAG 2.2 AA paired) */
+.pg-surface-paper {
+  background-color: var(--pg-surface-paper);
+  color: var(--pg-text-on-paper);
+}
+
+.pg-surface-ink {
+  background-color: var(--pg-surface-ink);
+  color: var(--pg-text-on-ink);
+}
+
+.pg-surface-purple {
+  background-color: var(--pg-surface-purple);
+  color: var(--pg-text-on-purple);
+}
+
+.pg-surface-orange {
+  background-color: var(--pg-surface-orange);
+  color: var(--pg-text-on-orange);
+}
+
+/* Seamless subtle paper grain overlay (non-blocking, GPU-friendly static tile) */
+.pg-texture-paper {
+  background-image: url('/assets/textures/paper-grain/pg-tex-paper-grain-tile.webp');
+  background-repeat: repeat;
+  background-size: 192px 192px;
+}
+
+.pg-texture-print {
+  background-image: url('/assets/textures/print/pg-tex-print-grain-tile.webp');
+  background-repeat: repeat;
+  background-size: 192px 192px;
+}

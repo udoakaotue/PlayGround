@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-hidden="true">
+  <g id="pg-hero-grid" stroke="#171717" stroke-width="1" opacity="0.16">
+    <line x1="80" y1="20" x2="80" y2="460"/>
+    <line x1="240" y1="20" x2="240" y2="460"/>
+    <line x1="400" y1="20" x2="400" y2="460"/>
+    <line x1="20" y1="80" x2="460" y2="80"/>
+    <line x1="20" y1="240" x2="460" y2="240"/>
+    <line x1="20" y1="400" x2="460" y2="400"/>
+  </g>
+  <g id="pg-hero-viewfinder" fill="none" stroke="#171717" stroke-width="2.5">
+    <path d="M24,48 L24,24 L48,24"/>
+    <path d="M432,24 L456,24 L456,48"/>
+    <path d="M24,432 L24,456 L48,456"/>
+    <path d="M432,456 L456,456 L456,432"/>
+  </g>
+  <g id="pg-hero-shape-orange">
+    <circle cx="310" cy="152" r="88" fill="#FF4D00" stroke="#171717" stroke-width="3.5"/>
+  </g>
+  <g id="pg-hero-slashes">
+    <polygon points="154,118 192,118 148,314 110,314" fill="#171717"/>
+    <polygon points="214,118 252,118 208,314 170,314" fill="#FF4D00" stroke="#171717" stroke-width="3"/>
+  </g>
+  <g id="pg-hero-shape-lime">
+    <rect x="242" y="274" width="136" height="136" fill="#DFFF00" stroke="#171717" stroke-width="3.5"/>
+  </g>
+  <g id="pg-hero-shape-triangle">
+    <polygon points="122,312 194,424 50,424" fill="#F5F0E8" stroke="#171717" stroke-width="3.5"/>
+  </g>
+  <g id="pg-hero-crosshair" stroke="#171717" stroke-width="2">
+    <line x1="396" y1="316" x2="424" y2="316"/>
+    <line x1="410" y1="302" x2="410" y2="330"/>
+  </g>
+</svg>

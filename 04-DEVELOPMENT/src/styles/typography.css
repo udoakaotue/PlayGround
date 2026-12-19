@@ -1,0 +1,74 @@
+/* ==========================================================================
+   PLAY//GROUND — Typography Utilities & Scale Classes
+   Enforces Syne upright discipline (font-synthesis: none) & tabular numerals.
+   ========================================================================== */
+
+.pg-display,
+.pg-hero-title,
+.pg-section-title {
+  font-family: var(--pg-font-display);
+  font-style: normal;
+  font-synthesis: none;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.pg-hero-title {
+  font-size: var(--pg-type-hero);
+  font-weight: var(--pg-weight-extrabold);
+  line-height: var(--pg-leading-hero);
+  letter-spacing: var(--pg-tracking-hero);
+}
+
+.pg-section-title {
+  font-size: var(--pg-type-h2);
+  font-weight: var(--pg-weight-extrabold);
+  line-height: var(--pg-leading-h2);
+  letter-spacing: var(--pg-tracking-h2);
+}
+
+.pg-subheading {
+  font-family: var(--pg-font-body);
+  font-size: var(--pg-type-h3);
+  font-weight: var(--pg-weight-bold);
+  line-height: var(--pg-leading-h3);
+  letter-spacing: var(--pg-tracking-h3);
+}
+
+.pg-lead {
+  font-family: var(--pg-font-body);
+  font-size: var(--pg-type-lead);
+  font-weight: var(--pg-weight-medium);
+  line-height: var(--pg-leading-lead);
+  text-wrap: pretty;
+}
+
+.pg-body {
+  font-family: var(--pg-font-body);
+  font-size: var(--pg-type-body);
+  font-weight: var(--pg-weight-regular);
+  line-height: var(--pg-leading-body);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.pg-mono {
+  font-family: var(--pg-font-mono);
+  font-size: var(--pg-type-mono);
+  line-height: var(--pg-leading-mono);
+  letter-spacing: var(--pg-tracking-mono);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.pg-mono--bold {
+  font-weight: var(--pg-weight-bold);
+}
+
+.pg-ui-label {
+  font-family: var(--pg-font-body);
+  font-size: var(--pg-type-ui);
+  font-weight: var(--pg-weight-bold);
+  line-height: var(--pg-leading-ui);
+  letter-spacing: var(--pg-tracking-ui);
+}

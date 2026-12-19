@@ -1,0 +1,143 @@
+/* Unified Section 05 — Full-bleed poster built from your play. Flat fills only. */
+.pg-rl-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  touch-action: pan-y;
+  transition: background-color 0.25s ease;
+}
+
+.pg-rl-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.pg-rl-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.pg-rl-piece {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.pg-rl-piece:active {
+  cursor: grabbing;
+}
+
+.pg-rl-shutter {
+  position: fixed;
+  inset: 0;
+  background-color: #F5F0E8;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Single visible control: flat folded-corner SAVE triangle at bottom right */
+.pg-rl-corner-save {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: none;
+  border-left: 112px solid transparent;
+  border-bottom: 112px solid #171717;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.16s ease;
+  transform-origin: bottom right;
+}
+
+.pg-rl-corner-save span {
+  position: absolute;
+  right: 14px;
+  bottom: -94px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.pg-rl-corner-save:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.pg-rl-corner-save:focus-visible {
+  outline: 3px solid #DFFF00;
+  outline-offset: -4px;
+}
+
+.pg-rl-sr-only,
+.pg-rl-kbd-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pg-rl-kbd-only:focus {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 12px 18px;
+  clip: auto;
+  overflow: visible;
+  z-index: 90;
+  background: #DFFF00;
+  color: #171717;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 540px) {
+  .pg-rl-corner-save {
+    border-left-width: 84px;
+    border-bottom-width: 84px;
+  }
+
+  .pg-rl-corner-save span {
+    right: 8px;
+    bottom: -70px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-rl-stage {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .pg-rl-corner-save {
+    transition: none;
+  }
+}

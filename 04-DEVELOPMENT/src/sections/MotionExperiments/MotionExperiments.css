@@ -1,0 +1,92 @@
+/* ==========================================================================
+   PLAY//GROUND — Section 04: Motion Experiments Container & Reduced-Motion Gallery
+   ========================================================================== */
+
+.pg-exp-section {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+.pg-exp-reduced {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-exp-section {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pg-exp-section .pg-exp-stage {
+    display: none;
+  }
+
+  .pg-exp-reduced {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pg-exp-reduced-panel {
+    position: relative;
+    width: 100%;
+    min-height: 68dvh;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: var(--pg-space-7);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.25s ease;
+  }
+
+  .pg-exp-reduced-panel--orange { background-color: var(--color-orange); }
+  .pg-exp-reduced-panel--ink { background-color: var(--color-ink); }
+  .pg-exp-reduced-panel--purple { background-color: var(--color-purple); }
+  .pg-exp-reduced-panel--paper { background-color: var(--color-paper); }
+
+  .pg-exp-reduced-verb {
+    position: relative;
+    z-index: 2;
+    font-family: var(--pg-font-display);
+    font-weight: var(--pg-weight-extrabold);
+    font-style: normal;
+    font-synthesis: none;
+    font-size: clamp(2.6rem, 11vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    transition: color 0.2s ease;
+  }
+
+  .pg-exp-reduced-verb--ink { color: var(--color-ink); }
+  .pg-exp-reduced-verb--paper { color: var(--color-paper); }
+
+  .pg-exp-reduced-blob {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .pg-exp-reduced-dots {
+    display: flex;
+    gap: 18px;
+  }
+
+  .pg-exp-reduced-dots span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+
+  .pg-exp-reduced-morph {
+    width: 140px;
+    height: 140px;
+  }
+}

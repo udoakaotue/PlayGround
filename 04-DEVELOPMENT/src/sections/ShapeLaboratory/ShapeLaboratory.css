@@ -1,0 +1,77 @@
+/* ==========================================================================
+   PLAY//GROUND — Section 02: Shape Laboratory
+   Stacks directly inside MasterStage at 100vw x 100dvh; expands to static
+   crossfaded compositions under prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+.pg-lab {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  overflow: hidden;
+}
+
+/* Reduced-Motion 6-Composition Static Gallery (hidden by default) */
+.pg-reduced-gallery {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-lab {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pg-lab .pg-film-stage {
+    display: none;
+  }
+
+  .pg-reduced-gallery {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pg-reduced-panel {
+    width: 100%;
+    min-height: 70dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--pg-space-7);
+    transition: opacity 0.35s ease;
+  }
+
+  .pg-reduced-panel--ink { background-color: var(--color-ink); }
+  .pg-reduced-panel--purple { background-color: var(--color-purple); }
+  .pg-reduced-panel--paper { background-color: var(--color-paper); }
+  .pg-reduced-panel--radial { background-color: var(--color-ink); }
+
+  .pg-reduced-collide {
+    width: min(86vw, 480px);
+  }
+
+  .pg-reduced-hero-svg,
+  .pg-reduced-radial-svg {
+    width: min(72vw, 340px);
+    height: min(72vw, 340px);
+  }
+
+  .pg-reduced-word {
+    font-family: var(--pg-font-display);
+    font-weight: var(--pg-weight-extrabold);
+    font-size: clamp(3.8rem, 14vw, 10rem);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .pg-reduced-word--ink { color: var(--color-ink); }
+  .pg-reduced-word--lime { color: var(--color-lime); }
+
+  .pg-reduced-pattern {
+    display: grid;
+    grid-template-columns: repeat(4, clamp(52px, 12vw, 92px));
+    gap: clamp(12px, 3vw, 28px);
+  }
+}

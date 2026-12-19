@@ -1,0 +1,437 @@
+/* ==========================================================================
+   PLAY//GROUND — Full-Viewport (`100vw x 100dvh`) 6-Act Motion Film Stage
+   Hard Rules:
+   - Zero HUD labels, counters, brackets, stickers, strokes, shadows, gradients.
+   - Pure flat filled palette colours only.
+   - Syne display typography only (no Space Mono).
+   - Minimal 6-dot clickable progress rail on right edge (fades in on scroll).
+   ========================================================================== */
+
+.pg-film-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Very subtle overall film grain (no heavy overlays) */
+.pg-film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background-image: url('/assets/textures/print/pg-tex-print-grain-tile.webp');
+  background-repeat: repeat;
+  background-size: 192px 192px;
+  opacity: 0.04;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Bleed Flat Colour Fields
+   -------------------------------------------------------------------------- */
+.pg-film-field {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-film-field--purple {
+  background-color: var(--color-purple);
+  z-index: 2;
+}
+
+.pg-film-field--ink-act5 {
+  background-color: var(--color-ink);
+  z-index: 6;
+}
+
+.pg-film-field--purple-act6 {
+  background-color: var(--color-purple);
+  z-index: 9;
+}
+
+/* --------------------------------------------------------------------------
+   Act 1 Thin Punctuation Floor Line & Ghost Velocity Echoes
+   -------------------------------------------------------------------------- */
+.pg-act1-floor {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 72%;
+  height: 2px;
+  background-color: var(--color-lime);
+  transform-origin: center center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pg-ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(120px, 18vw, 220px);
+  height: clamp(120px, 18vw, 220px);
+  margin-left: calc(clamp(120px, 18vw, 220px) * -0.5);
+  margin-top: calc(clamp(120px, 18vw, 220px) * -0.5);
+  border-radius: 50%;
+  background-color: var(--color-orange);
+  opacity: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Act 3 — Five Concentric Full-Screen Flat Radial Bands
+   -------------------------------------------------------------------------- */
+.pg-radial-bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-radial-band {
+  position: absolute;
+  width: 155vmax;
+  height: 155vmax;
+  border-radius: 50%;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.pg-radial-band--1 { background-color: var(--color-lime); z-index: 1; }
+.pg-radial-band--2 { background-color: var(--color-ink); z-index: 2; }
+.pg-radial-band--3 { background-color: var(--color-orange); z-index: 3; }
+.pg-radial-band--4 { background-color: var(--color-pink); z-index: 4; }
+.pg-radial-band--5 { background-color: var(--color-paper); z-index: 5; }
+
+/* --------------------------------------------------------------------------
+   Act 4 — Shape Becomes Type ("PLAY." on Paper #F5F0E8)
+   -------------------------------------------------------------------------- */
+.pg-act4-type {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--pg-gutter);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-act4-word {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 1.2vw, 18px);
+}
+
+.pg-act4-letter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(4.2rem, 16vw, 14.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  will-change: transform, opacity;
+}
+
+.pg-act4-p-dot {
+  position: absolute;
+  top: 0.14em;
+  left: 0.34em;
+  width: 0.24em;
+  height: 0.24em;
+  border-radius: 50%;
+  background-color: var(--color-orange);
+}
+
+.pg-act4-l-bar {
+  position: absolute;
+  left: 0.08em;
+  bottom: 0;
+  width: 0.56em;
+  height: 0.14em;
+  background-color: var(--color-lime);
+}
+
+.pg-act4-letter--tri {
+  width: clamp(3.8rem, 13.8vw, 12.6rem);
+  height: clamp(3.6rem, 13vw, 11.8rem);
+}
+
+.pg-act4-a-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pg-act4-dot {
+  display: inline-block;
+  width: clamp(18px, 3vw, 44px);
+  height: clamp(18px, 3vw, 44px);
+  border-radius: 50%;
+  background-color: var(--color-orange);
+  margin-bottom: 0.08em;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Act 5 — Edge-to-Edge 48-Cell Multiplication & Wave Matrix
+   -------------------------------------------------------------------------- */
+.pg-act5-matrix {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-matrix-grid {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  padding: clamp(14px, 2.5vw, 32px);
+  gap: clamp(8px, 1.4vw, 20px);
+}
+
+.pg-matrix-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.pg-matrix-svg {
+  width: min(82%, 86px);
+  height: min(82%, 86px);
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .pg-matrix-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .pg-matrix-cell--desktop-only {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Act 6 — Six Full-Height Vertical Slices (Pure Flat Geometric Bands)
+   -------------------------------------------------------------------------- */
+.pg-act6-slices {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-slice-col {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.pg-slice-col-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Act 6 Finale — Clean Centered Word on Purple #7038FF
+   -------------------------------------------------------------------------- */
+.pg-act6-finale {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--pg-gutter);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-act6-word {
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(3.6rem, 13.5vw, 12.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-lime);
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Persistent 5-Shape Cast (Interactive: Magnetic Hover + Click/Tap Pop)
+   -------------------------------------------------------------------------- */
+.pg-cast-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.pg-cast {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+}
+
+.pg-cast-magnet,
+.pg-cast-hit {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-cast-hit {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.pg-cast-hit svg,
+.pg-morph-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pg-cast--hero {
+  width: clamp(140px, 24vw, 310px);
+  height: clamp(140px, 24vw, 310px);
+  margin-left: calc(clamp(140px, 24vw, 310px) * -0.5);
+  margin-top: calc(clamp(140px, 24vw, 310px) * -0.5);
+  z-index: 5;
+}
+
+.pg-cast--square {
+  width: clamp(86px, 13vw, 176px);
+  height: clamp(86px, 13vw, 176px);
+  margin-left: calc(clamp(86px, 13vw, 176px) * -0.5);
+  margin-top: calc(clamp(86px, 13vw, 176px) * -0.5);
+  z-index: 4;
+}
+
+.pg-cast--triangle {
+  width: clamp(92px, 14vw, 188px);
+  height: clamp(92px, 14vw, 188px);
+  margin-left: calc(clamp(92px, 14vw, 188px) * -0.5);
+  margin-top: calc(clamp(92px, 14vw, 188px) * -0.5);
+  z-index: 4;
+}
+
+.pg-cast--purple {
+  width: clamp(96px, 14vw, 184px);
+  height: clamp(96px, 14vw, 184px);
+  margin-left: calc(clamp(96px, 14vw, 184px) * -0.5);
+  margin-top: calc(clamp(96px, 14vw, 184px) * -0.5);
+  z-index: 3;
+}
+
+.pg-cast--slashes {
+  width: clamp(84px, 12vw, 164px);
+  height: clamp(84px, 12vw, 164px);
+  margin-left: calc(clamp(84px, 12vw, 164px) * -0.5);
+  margin-top: calc(clamp(84px, 12vw, 164px) * -0.5);
+  z-index: 3;
+}
+
+/* Only persistent Stage UI: 6 Minimal Clickable Jump Dots on Right Edge */
+.pg-act-rail {
+  position: absolute;
+  right: clamp(14px, 2vw, 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pg-act-rail--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pg-act-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(245, 240, 232, 0.42);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Generous 36px invisible touch hit area without bloating dot visual */
+.pg-act-dot::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+}
+
+.pg-act-dot:hover {
+  transform: scale(1.35);
+  background-color: var(--color-lime);
+}
+
+.pg-act-dot.is-active {
+  transform: scale(1.45);
+  background-color: var(--color-orange);
+}
+
+.pg-act-rail--on-paper .pg-act-dot {
+  background-color: rgba(23, 23, 23, 0.34);
+}
+
+.pg-act-rail--on-paper .pg-act-dot.is-active {
+  background-color: var(--color-orange);
+}

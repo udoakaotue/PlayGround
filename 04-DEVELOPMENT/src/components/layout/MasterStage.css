@@ -1,0 +1,165 @@
+/* ==========================================================================
+   PLAY//GROUND — Master Stacked Stage (Single Pinned 100vw x 100dvh Container)
+   Stacks Entrance (z:10), Navigation (z:30/70), Shape Laboratory (z:50),
+   and Type in Motion (z:55, masked by live SVG blinds) — zero horizontal seams.
+   ========================================================================== */
+
+.pg-master-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-paper);
+}
+
+/* Zero-size SVG mask definition container */
+.pg-svg-mask-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Layer 1 (Bottom): Entrance stays pinned and gently recedes while covered */
+.pg-stage-layer--entrance {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 10;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Layer 2 (Middle): Shape Laboratory revealed via circular clip-path above nav (z:50 > 30) */
+.pg-stage-layer--play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 50;
+  clip-path: circle(0px at 74% 38%);
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.pg-stage-layer--play.is-interactive {
+  pointer-events: auto;
+}
+
+/* Layer 3 (Top): Type in Motion revealed via live responsive SVG sliced mask (z:55) */
+.pg-stage-layer--type {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 55;
+  mask-image: url(#pg-type-slice-mask);
+  -webkit-mask-image: url(#pg-type-slice-mask);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.pg-stage-layer--type.is-mask-open {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.pg-stage-layer--type.is-interactive {
+  pointer-events: auto;
+}
+
+/* Layer 4 (Top): Motion Experiments revealed via live 2D SVG grid-cell mask (z:60) */
+.pg-stage-layer--experiment {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 60;
+  mask-image: url(#pg-exp-grid-mask);
+  -webkit-mask-image: url(#pg-exp-grid-mask);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.pg-stage-layer--experiment.is-mask-open {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.pg-stage-layer--experiment.is-interactive {
+  pointer-events: auto;
+}
+
+/* Layer 5 (Top): Interactive Poster / Remix Lab revealed via poster-frame clip-path curtain (z:65) */
+.pg-stage-layer--remix {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 65;
+  clip-path: inset(40% 44% 40% 44%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.pg-stage-layer--remix.is-interactive {
+  pointer-events: auto;
+}
+
+/* Layer 6 (Top): Section 06 — The Exit revealed via poster-fold clip-path peel (z:68) */
+.pg-stage-layer--exit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 68;
+  clip-path: inset(100% 0% 0% 0%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.pg-stage-layer--exit.is-interactive {
+  pointer-events: auto;
+}
+
+/* Reduced Motion: Unstacked clean vertical flow with gentle crossfade transitions */
+@media (prefers-reduced-motion: reduce) {
+  .pg-master-stage {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .pg-stage-layer--entrance,
+  .pg-stage-layer--play,
+  .pg-stage-layer--type,
+  .pg-stage-layer--experiment,
+  .pg-stage-layer--remix,
+  .pg-stage-layer--exit {
+    position: relative;
+    inset: auto;
+    height: auto;
+    z-index: auto;
+    clip-path: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 0.35s ease;
+  }
+}

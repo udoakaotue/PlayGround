@@ -1,0 +1,283 @@
+/* ==========================================================================
+   PLAY//GROUND — Section 01: The Entrance (Cleaned Hero)
+   Only artwork, display typography, one supporting line, interactive card,
+   and one primary CTA. Zero HUD clutter.
+   ========================================================================== */
+
+.pg-entrance {
+  position: relative;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding-top: var(--pg-nav-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pg-entrance-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--pg-space-4);
+}
+
+@media (min-width: 768px) {
+  .pg-entrance-inner {
+    padding-block: var(--pg-space-7);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-entrance-inner {
+    padding-block: var(--pg-space-8);
+  }
+}
+
+/* Main Asymmetric 12 / 8 / 4 Hero Grid */
+.pg-entrance-grid {
+  align-items: center;
+  row-gap: var(--pg-space-4);
+}
+
+@media (min-width: 768px) {
+  .pg-entrance-grid {
+    row-gap: var(--pg-space-7);
+  }
+}
+
+/* Left Column: Typography Anchor */
+.pg-entrance-copy {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pg-space-3);
+}
+
+@media (min-width: 768px) {
+  .pg-entrance-copy {
+    grid-column: 1 / span 5;
+    gap: var(--pg-space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-entrance-copy {
+    grid-column: 1 / span 7;
+    padding-right: var(--pg-space-5);
+  }
+}
+
+.pg-entrance-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+  padding-right: 0.08em;
+}
+
+.pg-entrance-mask-line {
+  display: inline-block;
+  will-change: transform;
+}
+
+.pg-entrance .pg-entrance-title {
+  margin-top: var(--pg-space-1);
+  font-size: clamp(2.35rem, 11vw, 4.25rem);
+}
+
+@media (min-width: 768px) {
+  .pg-entrance .pg-entrance-title {
+    font-size: clamp(2.45rem, 5.1vw, 3.6rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-entrance .pg-entrance-title {
+    font-size: clamp(3.4rem, 5.4vw, 5.2rem);
+  }
+}
+
+.pg-entrance-slash {
+  display: inline-block;
+  color: var(--color-orange);
+  padding-inline: 0.03em;
+}
+
+.pg-entrance-tagline {
+  font-family: var(--pg-font-display);
+  font-style: normal;
+  font-synthesis: none;
+  font-weight: var(--pg-weight-bold);
+  font-size: clamp(1.375rem, 3.1vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+}
+
+.pg-entrance-lead {
+  max-width: 44ch;
+}
+
+/* Primary CTA */
+.pg-entrance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--pg-space-2);
+}
+
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pg-space-3);
+  min-height: 48px;
+  padding: var(--pg-space-3) var(--pg-space-5);
+  border: var(--pg-border-thick) solid var(--color-ink);
+  border-radius: var(--pg-radius-none);
+  text-decoration: none;
+  transition:
+    background-color var(--pg-dur-micro) var(--pg-ease-standard),
+    color var(--pg-dur-micro) var(--pg-ease-standard),
+    transform var(--pg-dur-micro) var(--pg-ease-standard);
+}
+
+.pg-btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform var(--pg-dur-micro) var(--pg-ease-standard);
+}
+
+.pg-btn--primary {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.pg-btn--primary:hover {
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+  transform: translate(-2px, -2px);
+}
+
+.pg-btn--primary:hover .pg-btn-icon {
+  transform: translate(2px, -2px);
+}
+
+.pg-btn--primary:active {
+  transform: translate(0, 0);
+}
+
+@media (max-width: 479px) {
+  .pg-entrance-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Right Column: Clean Interactive Kinetic Shape Card (Zero HUD Clutter) */
+.pg-entrance-stage-wrap {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .pg-entrance-stage-wrap {
+    grid-column: 6 / span 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-entrance-stage-wrap {
+    grid-column: 8 / span 5;
+  }
+}
+
+.pg-entrance-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 200px;
+  max-height: 250px;
+  background-color: var(--color-ink);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .pg-entrance-stage {
+    aspect-ratio: 4 / 5;
+    min-height: 380px;
+    max-height: 520px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pg-entrance-stage {
+    aspect-ratio: 10 / 10;
+    min-height: 450px;
+  }
+}
+
+.pg-stage-drift-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.pg-stage-shape-btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.pg-stage-shape-btn svg,
+.pg-stage-shape-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.pg-stage-shape--circle {
+  top: 12%;
+  right: 12%;
+  width: clamp(98px, 36%, 172px);
+  height: clamp(98px, 36%, 172px);
+}
+
+.pg-stage-shape--slashes {
+  top: 26%;
+  left: 16%;
+  width: clamp(92px, 34%, 168px);
+  height: clamp(92px, 34%, 168px);
+}
+
+.pg-stage-shape--square {
+  bottom: 12%;
+  right: 18%;
+  width: clamp(72px, 25%, 118px);
+  height: clamp(72px, 25%, 118px);
+}
+
+.pg-stage-shape--purple {
+  bottom: 14%;
+  left: 12%;
+  width: clamp(82px, 28%, 132px);
+  height: clamp(82px, 28%, 132px);
+}
+
+.pg-stage-shape--triangle {
+  top: 10%;
+  left: 12%;
+  width: clamp(58px, 20%, 92px);
+  height: clamp(58px, 20%, 92px);
+}

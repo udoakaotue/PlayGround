@@ -1,0 +1,610 @@
+/* ==========================================================================
+   PLAY//GROUND — Section 04: Seven Motion Experiments (100vw x 100dvh)
+   Hard Rules:
+   - Syne display typography only (no Space Mono).
+   - Pure flat brand palette fills: zero strokes, zero gradients, zero drop shadows.
+   - Zero labels, counters, captions, or HUD chrome.
+   - touch-action: pan-y on playfields so vertical scroll is NEVER hijacked!
+   ========================================================================== */
+
+.pg-exp-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+}
+
+.pg-exp-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  background-image: url('/assets/textures/print/pg-tex-print-grain-tile.webp');
+  background-repeat: repeat;
+  background-size: 192px 192px;
+  opacity: 0.04;
+}
+
+/* Full-bleed flat transition plates */
+.pg-exp-plate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: clip-path, opacity;
+}
+
+.pg-exp-plate--ink {
+  background-color: var(--color-ink);
+  z-index: 6;
+}
+
+.pg-exp-plate--paper {
+  background-color: var(--color-paper);
+  z-index: 16;
+}
+
+.pg-exp-plate--drop-ink {
+  background-color: var(--color-ink);
+  z-index: 21;
+}
+
+.pg-exp-plate--exit-paper {
+  background-color: var(--color-paper);
+  z-index: 42;
+}
+
+/* Experiment scenes (strict z-index stacking; non-live scenes stay pointer-events: none) */
+.pg-exp-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-exp-scene--stretch { z-index: 3; }
+.pg-exp-scene--orbit { z-index: 8; }
+.pg-exp-scene--shift { z-index: 13; }
+.pg-exp-scene--field { z-index: 18; }
+.pg-exp-scene--drop { z-index: 23; }
+.pg-exp-scene--flip { z-index: 28; }
+.pg-exp-scene--morph { z-index: 33; }
+
+.pg-exp-scene.is-live-exp {
+  pointer-events: auto;
+}
+
+.pg-exp-scroll-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.pg-exp-interact-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(20px, 5vw, 72px);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-interact-layer {
+    padding-inline: 18px 46px;
+  }
+}
+
+.pg-exp-kbd-trigger {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
+.pg-exp-kbd-trigger:focus-visible {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  top: 24px;
+  left: 24px;
+  clip: auto;
+  border-radius: 50%;
+  background-color: var(--color-lime);
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  z-index: 52;
+}
+
+/* Shared Giant Syne Verb Artwork */
+.pg-exp-verb {
+  position: relative;
+  z-index: 6;
+  font-family: var(--pg-font-display);
+  font-weight: var(--pg-weight-extrabold);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(2.8rem, 10.6vw, 10.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-verb {
+    font-size: clamp(1.75rem, 9.2vw, 3rem);
+  }
+}
+
+.pg-exp-verb--ink { color: var(--color-ink); }
+.pg-exp-verb--paper { color: var(--color-paper); }
+
+/* --------------------------------------------------------------------------
+   EXP 01 — STRETCH (Elastic Soft-Body Object on Orange #FF4D00)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--stretch.is-live-exp .pg-exp-stretch-playfield {
+  cursor: grab;
+}
+
+.pg-exp-scene--stretch.is-live-exp .pg-exp-stretch-playfield.is-dragging {
+  cursor: grabbing;
+}
+
+.pg-exp-stretch-playfield {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(56px, 9.5vh, 104px);
+}
+
+.pg-exp-stretch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   EXP 02 — ORBIT (Harmonic Pendulum-Wave Ring on Ink #171717)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--orbit.is-live-exp .pg-exp-orbit-playfield {
+  cursor: ew-resize;
+}
+
+.pg-exp-orbit-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pg-exp-orbit-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(18px, 2.5vw, 34px);
+  height: clamp(18px, 2.5vw, 34px);
+  margin-left: calc(clamp(18px, 2.5vw, 34px) * -0.5);
+  margin-top: calc(clamp(18px, 2.5vw, 34px) * -0.5);
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   TRANSITION 02 -> 03: 6 Vertical Sliced Strips (Purple #7038FF, +2px overlap)
+   -------------------------------------------------------------------------- */
+.pg-exp-trans-slices {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pg-exp-slice-col {
+  width: calc(100% + 2px);
+  height: 100%;
+  background-color: var(--color-purple);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   EXP 03 — SHIFT (Variable-Weight Flat Type Shift on Purple #7038FF)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--shift.is-live-exp .pg-exp-shift-playfield {
+  cursor: pointer;
+}
+
+.pg-exp-shift-playfield {
+  flex-direction: column;
+  gap: clamp(20px, 4vh, 44px);
+}
+
+.pg-exp-shift-accent-bar {
+  width: clamp(140px, 34vw, 480px);
+  height: clamp(10px, 1.4vh, 16px);
+  background-color: var(--color-orange);
+  will-change: transform, background-color;
+  pointer-events: none;
+}
+
+.pg-exp-shift-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2vw, 24px) clamp(24px, 4vw, 56px);
+}
+
+.pg-exp-shift-pill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 1;
+  will-change: transform;
+}
+
+.pg-exp-shift-word-clip {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding-inline: 0.08em;
+}
+
+.pg-exp-shift-word {
+  display: inline-block;
+  font-family: var(--pg-font-display);
+  font-style: normal;
+  font-synthesis: none;
+  font-size: clamp(3.4rem, 13.5vw, 13.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-shift-word {
+    font-size: clamp(2.6rem, 13.8vw, 4.1rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   EXP 04 — FIELD (3-Layer 2D Parallax + Magnetic Field on Paper #F5F0E8)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--field.is-live-exp .pg-exp-field-playfield {
+  cursor: crosshair;
+}
+
+.pg-exp-field-grid {
+  position: absolute;
+  inset: clamp(24px, 5vh, 56px) clamp(24px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: clamp(10px, 1.8vw, 24px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-field-grid {
+    inset: 42px 46px 42px 18px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 12px;
+  }
+}
+
+.pg-exp-field-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+/* Clear negative-space island so shapes NEVER compete with or cover FIELD */
+.pg-exp-field-cell.is-verb-island {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pg-exp-field-shape {
+  width: clamp(26px, 3.4vw, 52px);
+  height: clamp(26px, 3.4vw, 52px);
+  background-color: var(--color-ink);
+  opacity: 0.24;
+  transition: background-color 0.22s ease, opacity 0.22s ease;
+  will-change: transform;
+}
+
+.pg-exp-field-shape--k0 {
+  border-radius: 50%;
+}
+
+/* Oriented magnetic compass needle bar for crisp dipole rotation readability */
+.pg-exp-field-shape--k1 {
+  width: clamp(34px, 4.4vw, 66px);
+  height: clamp(11px, 1.3vw, 18px);
+  border-radius: 999px;
+}
+
+.pg-exp-field-shape--k2 {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.pg-exp-verb--field {
+  z-index: 6;
+}
+
+/* --------------------------------------------------------------------------
+   TRANSITION 04 -> 05: Heavy Drop Weight + Ink Splash
+   -------------------------------------------------------------------------- */
+.pg-exp-trans-drop-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pg-exp-drop-weight {
+  width: clamp(96px, 12vw, 160px);
+  height: clamp(96px, 12vw, 160px);
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   EXP 05 — DROP (Matter.js Rigid-Body Physics on Ink #171717)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--drop.is-live-exp .pg-exp-drop-playfield {
+  cursor: grab;
+}
+
+.pg-exp-scene--drop.is-live-exp .pg-exp-drop-playfield.is-dragging {
+  cursor: grabbing;
+}
+
+.pg-exp-drop-playfield {
+  background-color: var(--color-ink);
+  align-items: flex-end;
+  padding-bottom: clamp(44px, 8vh, 84px);
+}
+
+.pg-exp-drop-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pg-exp-verb--drop {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  z-index: 6;
+}
+
+.pg-exp-drop-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+/* --------------------------------------------------------------------------
+   TRANSITION 05 -> 06: 2D Grid-Cell Wipe (center-out into Pink #FF4FA3)
+   -------------------------------------------------------------------------- */
+.pg-exp-trans-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  display: grid;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pg-exp-trans-grid-cell {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  background-color: var(--color-pink);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   EXP 06 — FLIP (Grid-Cell Polarity Flood Toy, +2px overlap = zero hairlines)
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--flip.is-live-exp .pg-exp-flip-playfield {
+  cursor: pointer;
+}
+
+.pg-exp-flip-playfield {
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.pg-exp-flip-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pg-exp-flip-cell {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  background-color: var(--color-ink);
+  transform: scale(0);
+  will-change: transform, background-color;
+}
+
+.pg-exp-verb--flip {
+  position: relative;
+  z-index: 6;
+  padding-inline: clamp(20px, 5vw, 72px);
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-verb--flip {
+    padding-inline: 18px 46px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TRANSITION 06 -> 07: Continuous 12-Anchor Morph Scale-In
+   -------------------------------------------------------------------------- */
+.pg-exp-trans-morph {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pg-exp-trans-morph-svg {
+  width: min(75vw, 75vh);
+  height: min(75vw, 75vh);
+  overflow: visible;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   EXP 07 — MORPH (Mirrored Multi-Ring Kaleidoscope on Ink #171717)
+   Zero clipping, symmetrical centering on all viewports, verb cleanly above mandala.
+   -------------------------------------------------------------------------- */
+.pg-exp-scene--morph.is-live-exp .pg-exp-morph-playfield {
+  cursor: pointer;
+}
+
+.pg-exp-morph-playfield {
+  background-color: var(--color-ink);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.4vh, 26px);
+  padding-top: clamp(20px, 3.5vh, 42px);
+  padding-bottom: clamp(16px, 3vh, 36px);
+}
+
+.pg-exp-morph-svg {
+  position: relative;
+  width: min(82vw, 62vh);
+  height: min(82vw, 62vh);
+  overflow: visible;
+  z-index: 3;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.pg-exp-verb--morph {
+  z-index: 6;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-morph-playfield {
+    padding-inline: 20px;
+    gap: 20px;
+  }
+
+  .pg-exp-morph-svg {
+    width: min(80vw, 52vh);
+    height: min(80vw, 52vh);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Minimal 7-Dot Progress Rail (Right Edge — Only Persistent Stage UI)
+   -------------------------------------------------------------------------- */
+.pg-exp-rail {
+  position: absolute;
+  right: clamp(14px, 2vw, 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+@media (max-width: 767px) {
+  .pg-exp-rail {
+    right: 10px;
+    gap: 9px;
+  }
+}
+
+.pg-exp-rail--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pg-exp-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(245, 240, 232, 0.44);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pg-exp-dot::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+
+.pg-exp-dot:hover {
+  transform: scale(1.35);
+  background-color: var(--color-lime);
+}
+
+.pg-exp-dot.is-active {
+  transform: scale(1.45);
+  background-color: var(--color-lime);
+}
+
+.pg-exp-rail--on-light .pg-exp-dot {
+  background-color: rgba(23, 23, 23, 0.34);
+}
+
+.pg-exp-rail--on-light .pg-exp-dot.is-active {
+  background-color: var(--color-orange);
+}

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   PLAY//GROUND — Design System Tokens
+   Source of truth: 02-DESIGN/DESIGN-SYSTEM.md, TYPOGRAPHY.md, MOTION-SPECIFICATIONS.md
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. CORE APPROVED PALETTE (Primitive Layer)
+     ------------------------------------------------------------------------ */
+  --color-paper: #F5F0E8;
+  --color-ink: #171717;
+  --color-orange: #FF4D00;
+  --color-lime: #DFFF00;
+  --color-purple: #7038FF;
+  --color-pink: #FF4FA3;
+
+  /* Verified WCAG 2.2 AA ink companions on Paper (only if small accent text needed) */
+  --color-orange-ink: #B83700; /* 5.16:1 AA on Paper */
+  --color-pink-ink: #B81E68;   /* 5.41:1 AA on Paper */
+
+  /* Namespaced primitive aliases (aligned with Figma Variables) */
+  --pg-color-paper: var(--color-paper);
+  --pg-color-ink: var(--color-ink);
+  --pg-color-orange: var(--color-orange);
+  --pg-color-orange-ink: var(--color-orange-ink);
+  --pg-color-lime: var(--color-lime);
+  --pg-color-purple: var(--color-purple);
+  --pg-color-pink: var(--color-pink);
+  --pg-color-pink-ink: var(--color-pink-ink);
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC COLOUR TOKENS (WCAG 2.2 AA Verified Pairs)
+     ------------------------------------------------------------------------ */
+  --pg-surface-paper: var(--color-paper);
+  --pg-surface-ink: var(--color-ink);
+  --pg-surface-purple: var(--color-purple);
+  --pg-surface-orange: var(--color-orange);
+
+  --pg-text-on-paper: var(--color-ink);       /* 15.80:1 AAA */
+  --pg-text-on-ink: var(--color-paper);       /* 15.80:1 AAA */
+  --pg-text-on-purple: var(--color-paper);    /*  5.01:1 AA  */
+  --pg-text-on-orange: var(--color-ink);      /*  5.39:1 AA  */
+  --pg-text-on-lime: var(--color-ink);        /* 15.74:1 AAA */
+  --pg-text-on-pink: var(--color-ink);        /*  5.89:1 AA  */
+
+  --pg-accent-expressive: var(--color-orange);
+  --pg-accent-interactive: var(--color-lime);
+  --pg-accent-secondary: var(--color-pink);
+
+  --pg-border-structural: var(--color-ink);
+  --pg-border-inverted: var(--color-paper);
+
+  --pg-focus-ring-light: var(--color-ink);
+  --pg-focus-ring-dark: var(--color-lime);
+
+  /* ------------------------------------------------------------------------
+     3. TYPOGRAPHY TOKENS & FLUID SCALE (CSS clamp())
+     ------------------------------------------------------------------------ */
+  --pg-font-display: 'Syne', sans-serif;
+  --pg-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --pg-font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --pg-weight-regular: 400;
+  --pg-weight-medium: 500;
+  --pg-weight-semibold: 600;
+  --pg-weight-bold: 700;
+  --pg-weight-extrabold: 800;
+
+  --pg-type-hero: clamp(2.4rem, 8.2vw, 9rem);        /* 38.4px – 144px (keeps GROUND intact down to 320px) */
+  --pg-type-h2: clamp(2.25rem, 6vw, 6rem);           /* 36px – 96px  */
+  --pg-type-h3: clamp(1.375rem, 2.8vw, 2.75rem);     /* 22px – 44px  */
+  --pg-type-lead: clamp(1.125rem, 1.5vw, 1.5rem);    /* 18px – 24px  */
+  --pg-type-body: clamp(1rem, 1.1vw, 1.25rem);       /* 16px – 20px  */
+  --pg-type-ui: clamp(0.875rem, 0.95vw, 1rem);       /* 14px – 16px  */
+  --pg-type-mono: clamp(0.75rem, 0.8vw, 0.875rem);   /* 12px – 14px  */
+
+  --pg-leading-hero: 0.92;
+  --pg-leading-h2: 0.98;
+  --pg-leading-h3: 1.18;
+  --pg-leading-lead: 1.45;
+  --pg-leading-body: 1.6;
+  --pg-leading-ui: 1.1;
+  --pg-leading-mono: 1.3;
+
+  --pg-tracking-hero: -0.035em;
+  --pg-tracking-h2: -0.025em;
+  --pg-tracking-h3: -0.015em;
+  --pg-tracking-ui: 0.02em;
+  --pg-tracking-mono: 0.08em;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING SCALE (4px Base Unit)
+     ------------------------------------------------------------------------ */
+  --pg-space-1: 4px;
+  --pg-space-2: 8px;
+  --pg-space-3: 12px;
+  --pg-space-4: 16px;
+  --pg-space-5: 24px;
+  --pg-space-6: 32px;
+  --pg-space-7: 48px;
+  --pg-space-8: 64px;
+  --pg-space-9: 96px;
+  --pg-space-10: 128px;
+  --pg-space-11: 160px;
+
+  /* Fluid section vertical rhythm */
+  --pg-section-pad-y: clamp(64px, 9vw, 128px);
+  --pg-hero-pad-y: clamp(56px, 8vw, 120px);
+
+  /* ------------------------------------------------------------------------
+     5. GRID & LAYOUT TOKENS (12 / 8 / 4 Responsive Columns)
+     ------------------------------------------------------------------------ */
+  --pg-max-width: 1440px;
+  --pg-grid-columns: 4;
+  --pg-grid-gutter: clamp(18px, 5vw, 24px);
+  --pg-grid-gap: 16px;
+
+  --pg-nav-height: 56px;
+
+  /* Breakpoint reference constants (documented in RESPONSIVE-SPECIFICATIONS.md) */
+  --pg-bp-sm: 480px;
+  --pg-bp-md: 768px;
+  --pg-bp-lg: 1024px;
+  --pg-bp-xl: 1440px;
+
+  /* ------------------------------------------------------------------------
+     6. BORDERS, RADII & HARD GRAPHIC SHADOWS
+     ------------------------------------------------------------------------ */
+  --pg-border-thin: 1px;
+  --pg-border-thick: 2px;
+  --pg-border-heavy: 3px;
+
+  --pg-radius-none: 0px;
+  --pg-radius-sm: 4px;
+  --pg-radius-pill: 9999px;
+
+  --pg-shadow-hard-ink: 4px 4px 0 0 var(--color-ink);
+  --pg-shadow-hard-lime: 4px 4px 0 0 var(--color-lime);
+  --pg-shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+
+  /* ------------------------------------------------------------------------
+     7. MOTION TIMING & EASING TOKENS
+     ------------------------------------------------------------------------ */
+  --pg-dur-micro: 120ms;
+  --pg-dur-fast: 200ms;
+  --pg-dur-standard: 350ms;
+  --pg-dur-emphasised: 550ms;
+  --pg-dur-expressive: 800ms;
+  --pg-dur-dramatic: 1100ms;
+
+  --pg-ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);   /* power2.out */
+  --pg-ease-expressive: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --pg-ease-entrance: cubic-bezier(0.165, 0.84, 0.44, 1);    /* power4.out */
+  --pg-ease-linear: linear;
+
+  /* ------------------------------------------------------------------------
+     8. LAYERING & Z-INDEX CONVENTIONS
+     ------------------------------------------------------------------------ */
+  --pg-z-texture: 1;
+  --pg-z-base: 10;
+  --pg-z-interactive: 20;
+  --pg-z-sticky-nav: 100;
+  --pg-z-drawer: 200;
+  --pg-z-cursor: 500;
+  --pg-z-skip-link: 1000;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pg-grid-columns: 8;
+    --pg-grid-gutter: clamp(28px, 4vw, 36px);
+    --pg-grid-gap: 20px;
+    --pg-nav-height: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --pg-grid-columns: 12;
+    --pg-grid-gutter: clamp(48px, 5vw, 72px);
+    --pg-grid-gap: clamp(16px, 2vw, 28px);
+    --pg-nav-height: 64px;
+  }
+}
